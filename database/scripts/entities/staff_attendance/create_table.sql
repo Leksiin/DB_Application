@@ -1,15 +1,13 @@
--- Таблица: staff_attendance (посещаемость сотрудников)
--- Зависит от: teachers
 CREATE TABLE staff_attendance (
-    id         INT NOT NULL AUTO_INCREMENT COMMENT 'Идентификатор записи',
-    teacher_id INT NOT NULL COMMENT 'Сотрудник (teachers.id)',
-    `date`     DATE NOT NULL COMMENT 'Дата',
-    status     ENUM('present', 'absent', 'vacation', 'sick') NOT NULL COMMENT 'Статус посещения',
-    PRIMARY KEY (id),
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    teacher_id INT NOT NULL,
+    `date` DATE NOT NULL,
+    status ENUM('present', 'absent', 'vacation', 'sick') NOT NULL,
+
     UNIQUE KEY uq_staff_attendance_teacher_date (teacher_id, `date`),
-    CONSTRAINT fk_staff_attendance_teacher
-        FOREIGN KEY (teacher_id) REFERENCES teachers (id)
+
+    CONSTRAINT fk_staff_attendance_teachers
+        FOREIGN KEY (teacher_id)
+        REFERENCES teachers(id)
         ON UPDATE CASCADE
-) ENGINE = InnoDB
-  DEFAULT CHARSET = utf8mb4
-  COMMENT = 'Посещаемость сотрудников';
+) ENGINE=InnoDB;
