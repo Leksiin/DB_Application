@@ -14,6 +14,5 @@ CREATE TABLE exam_results (
         ON UPDATE CASCADE,
 
     UNIQUE (exam_id, student_id)
-     COMMENT='Результаты экзаменов';
-) ENGINE=InnoDB;
-
+) ENGINE=InnoDB
+COMMENT='Результаты экзаменов';
