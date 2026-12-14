@@ -15,3 +15,4 @@ CREATE TABLE exam_results (
 
     UNIQUE (exam_id, student_id)
 ) ENGINE=InnoDB;
+ COMMENT='Результаты экзаменов';
