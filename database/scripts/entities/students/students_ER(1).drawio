@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net" modified="2026-12-16T12:45:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram id="students-er" name="students ER">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;hr/&gt;PK id&lt;br/&gt;username&lt;br/&gt;user_email&lt;br/&gt;user_class" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F0FF;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="220" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="groups" value="&lt;b&gt;groups&lt;/b&gt;&lt;hr/&gt;PK id&lt;br/&gt;FK specialty_id&lt;br/&gt;name&lt;br/&gt;year&lt;br/&gt;FK curator_id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F0FF;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="370" y="70" width="230" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="students" value="&lt;b&gt;students&lt;/b&gt;&lt;hr/&gt;PK id&lt;br/&gt;FK UNIQUE user_id&lt;br/&gt;FK group_id&lt;br/&gt;first_name&lt;br/&gt;last_name&lt;br/&gt;birth_date&lt;br/&gt;enrollment_date&lt;br/&gt;status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B8F2E8;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="370" y="340" width="270" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="grades" value="&lt;b&gt;grades&lt;/b&gt;&lt;hr/&gt;PK id&lt;br/&gt;FK student_id&lt;br/&gt;FK lesson_id&lt;br/&gt;grade&lt;br/&gt;graded_at&lt;br/&gt;comment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5F0;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="690" width="220" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="attendance" value="&lt;b&gt;attendance&lt;/b&gt;&lt;hr/&gt;PK id&lt;br/&gt;FK student_id&lt;br/&gt;FK lesson_id&lt;br/&gt;status&lt;br/&gt;marked_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5F0;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="300" y="690" width="220" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="payments" value="&lt;b&gt;payments&lt;/b&gt;&lt;hr/&gt;FK student_id&lt;br/&gt;Поля не указаны в SQL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5F0;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="560" y="690" width="220" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="student_parents" value="&lt;b&gt;student_parents&lt;/b&gt;&lt;hr/&gt;PK id&lt;br/&gt;FK student_id&lt;br/&gt;FK parent_id&lt;br/&gt;relation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5F0;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="820" y="690" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="homework_submissions" value="&lt;b&gt;homework_submissions&lt;/b&gt;&lt;hr/&gt;FK homework_id&lt;br/&gt;FK student_id&lt;br/&gt;submitted_at&lt;br/&gt;file_url&lt;br/&gt;status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5F0;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="690" width="250" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="exam_results" value="&lt;b&gt;exam_results&lt;/b&gt;&lt;hr/&gt;PK id&lt;br/&gt;FK exam_id&lt;br/&gt;FK student_id&lt;br/&gt;score&lt;br/&gt;passed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5F5F0;strokeColor=#168B83;fontColor=#123B3A;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="700" y="390" width="220" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="1 : 1 (UNIQUE user_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="users" target="students">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="1 : N (group_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="groups" target="students">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="1 : N (student_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="students" target="grades">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="1 : N (student_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="students" target="attendance">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="1 : N (student_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="students" target="payments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="1 : N (student_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="students" target="student_parents">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="1 : N (student_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="students" target="homework_submissions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="1 : N (student_id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#168B83;fontColor=#164E49;fontSize=12;" edge="1" parent="1" source="students" target="exam_results">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
