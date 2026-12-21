@@ -1,16 +1,16 @@
 <mxfile host="app.diagrams.net">
-  <diagram name="exam_results_schema" id="exam-results-schema">
+  <diagram id="exam-results-schema" name="exam_results_schema">
     <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="students" value="students&#10;id (PK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="students" value="students&#xa;id (PK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
           <mxGeometry x="80" y="80" width="180" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="exams" value="exams&#10;id (PK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="exams" value="exams&#xa;id (PK)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
           <mxGeometry x="420" y="80" width="180" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="exam_results" value="exam_results&#10;id (PK)&#10;exam_id (FK)&#10;student_id (FK)&#10;score&#10;passed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="exam_results" value="exam_results&#xa;id (PK)&#xa;exam_id (FK)&#xa;student_id (FK)&#xa;score&#xa;passed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
           <mxGeometry x="230" y="300" width="220" height="140" as="geometry" />
         </mxCell>
         <mxCell id="fk_exam" value="exam_id → exams.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="exam_results" target="exams">
@@ -19,13 +19,13 @@
         <mxCell id="fk_student" value="student_id → students.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="exam_results" target="students">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="order1" value="1. students" style="text;html=1;align=left;fontStyle=1;fontColor=#1a7f37;" vertex="1" parent="1">
+        <mxCell id="order1" value="1. students" style="text;html=1;align=left;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="80" y="200" width="120" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="order2" value="2. exams" style="text;html=1;align=left;fontStyle=1;fontColor=#1a7f37;" vertex="1" parent="1">
+        <mxCell id="order2" value="2. exams" style="text;html=1;align=left;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="420" y="200" width="120" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="order3" value="3. exam_results" style="text;html=1;align=left;fontStyle=1;fontColor=#b85450;" vertex="1" parent="1">
+        <mxCell id="order3" value="3. exam_results" style="text;html=1;align=left;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="230" y="460" width="160" height="30" as="geometry" />
         </mxCell>
       </root>
